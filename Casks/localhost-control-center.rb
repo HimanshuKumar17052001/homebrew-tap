@@ -14,7 +14,7 @@ cask "localhost-control-center" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "LocalhostControlCenter.app"
 
