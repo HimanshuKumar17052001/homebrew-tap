@@ -1,0 +1,46 @@
+name: Update the cask
+
+# Points the cask at each new release of the app, so `brew upgrade` and the app's
+# Update button get it within half an hour. A release is taken only when it is newer
+# and its DMG carries a build provenance attestation from the app's Release workflow
+# and matches the release's SHA256SUMS (.github/scripts/update-cask.sh). No personal
+# token: this workflow's own token commits here, then starts Test casks on the commit.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write       # commit the updated cask
+  actions: write        # start Test casks on that commit
+  attestations: read    # verify the release's build provenance
+
+concurrency:
+  group: update-cask
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update to the latest release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update the cask
+        id: cask
+        run: .github/scripts/update-cask.sh
+
+      - name: Commit, then test the new cask
+        if: steps.cask.outputs.version != ''
+        env:
+          VERSION: ${{ steps.cask.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "localhost-control-center $VERSION"
+          git push
+          # Pushes made with this token start no workflows, so Test casks is started here.
+          gh workflow run test.yml --ref main
