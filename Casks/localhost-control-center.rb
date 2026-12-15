@@ -6,7 +6,7 @@ cask "localhost-control-center" do
 
   url "https://github.com/HimanshuKumar17052001/localhost-control-center/releases/download/v#{version}/LocalhostControlCenter-#{version}.dmg"
   name "Localhost Control Center"
-  desc "Notch utility for ports, containers, commands and cluster context"
+  desc "Notch app for ports, containers, coding agents, commands and cluster context"
   homepage "https://github.com/HimanshuKumar17052001/localhost-control-center"
 
   livecheck do

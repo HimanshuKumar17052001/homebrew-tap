@@ -4,7 +4,7 @@ Homebrew casks by [HimanshuKumar17052001](https://github.com/HimanshuKumar170520
 
 ## Localhost Control Center
 
-A native macOS app that lives in the notch and shows what is silently wrong on your machine: ports, containers, long commands, kubectl contexts and AWS credentials. Source, documentation and issues are in [localhost-control-center](https://github.com/HimanshuKumar17052001/localhost-control-center).
+Your Mac's notch as a control center for local development: ports, Docker containers, coding agents (allow or deny Claude Code and Codex prompts from the notch), commands, kubectl and AWS. Source, documentation and issues are in [localhost-control-center](https://github.com/HimanshuKumar17052001/localhost-control-center).
 
 ```sh
 brew install --cask HimanshuKumar17052001/tap/localhost-control-center
