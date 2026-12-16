@@ -16,7 +16,7 @@ The app is signed ad hoc and not notarized, because the project has no Apple Dev
 
 | Command | What it does |
 | --- | --- |
-| `brew upgrade --cask localhost-control-center` | Updates the app |
+| `brew upgrade --cask localhost-control-center` | Updates the app (**Update** in the app does, too) |
 | `brew uninstall --cask localhost-control-center` | Removes the app |
 | `brew uninstall --zap --cask localhost-control-center` | Also removes its settings and its Application Support folder |
 

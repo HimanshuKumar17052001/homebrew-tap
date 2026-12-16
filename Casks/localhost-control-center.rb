@@ -14,6 +14,8 @@ cask "localhost-control-center" do
     strategy :github_latest
   end
 
+  # Update in the app installs new versions itself.
+  auto_updates true
   depends_on macos: :ventura
 
   app "LocalhostControlCenter.app"
@@ -22,13 +24,15 @@ cask "localhost-control-center" do
 
   zap trash: [
     "~/Library/Application Support/LocalhostControlCenter",
+    "~/Library/Caches/dev.localhostcontrolcenter.app",
     "~/Library/Preferences/dev.localhostcontrolcenter.app.plist",
   ]
 
   caveats <<~EOS
     Localhost Control Center is signed ad hoc and not notarized, so macOS
-    blocks its first launch, and the first launch after each update. Open it
-    once, then click Open Anyway in System Settings > Privacy & Security, or run:
+    blocks its first launch, and the first one after a brew upgrade. Updates
+    made by the app itself open right away. Open it once, then click Open
+    Anyway in System Settings > Privacy & Security, or run:
       xattr -dr com.apple.quarantine #{appdir}/LocalhostControlCenter.app
 
     For command toasts and the production check, choose Set Up zsh Hook in
