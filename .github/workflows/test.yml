@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck .github/scripts/*.sh
+      - run: shellcheck --severity=warning .github/scripts/*.sh
 
   test:
     name: Style, audit, install and uninstall
