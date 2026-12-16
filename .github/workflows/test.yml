@@ -12,7 +12,9 @@ permissions:
 jobs:
   test:
     name: Style, audit, install and uninstall
-    runs-on: macos-26
+    # Intel: GitHub often has no free Apple silicon Mac, and a job nobody picks up is
+    # cancelled after 15 minutes. The app is universal, so either kind tests it.
+    runs-on: macos-26-intel
     timeout-minutes: 20
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
