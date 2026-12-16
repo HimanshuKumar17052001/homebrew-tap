@@ -10,6 +10,14 @@ permissions:
   contents: read
 
 jobs:
+  scripts:
+    name: Check the scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck .github/scripts/*.sh
+
   test:
     name: Style, audit, install and uninstall
     # Intel: GitHub often has no free Apple silicon Mac, and a job nobody picks up is
@@ -24,8 +32,10 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
 
+      # The cask only. For the whole tap, brew also checks the scripts and first builds
+      # shellcheck from source: Homebrew has no prebuilt packages for Intel Macs.
       - name: Style
-        run: brew style himanshukumar17052001/tap
+        run: brew style --cask "$CASK"
 
       - name: Audit
         run: brew audit --cask --online --strict "$CASK"
