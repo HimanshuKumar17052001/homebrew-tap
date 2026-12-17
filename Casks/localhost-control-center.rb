@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "localhost-control-center" do
-  version "0.6.1"
-  sha256 "0be7341297c139260be9af71ca51d79c1a1e1f7736f3a97c8c2444d10bc60e88"
+  version "0.7.0"
+  sha256 "04827808e8aeb89aaac32d01c7532759b7eb9fdf1612e434f9bd2e74b422da7b"
 
   url "https://github.com/HimanshuKumar17052001/localhost-control-center/releases/download/v#{version}/LocalhostControlCenter-#{version}.dmg"
   name "Localhost Control Center"
